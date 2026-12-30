@@ -4,9 +4,9 @@
 
 **Start a Hornet from a cold cockpit, take off over a mountain archipelago and hunt an AI rival or a friend in a radar-guided dogfight.**
 
-[Play the challenge entry](https://afterburn-hornet-7428.mapleadage512.chatgpt.site/) · [Play the WebSocket version](https://afterburn-astra.onrender.com/) · [Flight guide](docs/FLIGHT-GUIDE.md) · [Engineering notes](docs/ENGINEERING.md)
+**[Play Afterburn on Vercel](https://afterburn-hornet.vercel.app/)** · [Challenge entry](https://afterburn-hornet-7428.mapleadage512.chatgpt.site/) · [Play the WebSocket version](https://afterburn-astra.onrender.com/) · [Flight guide](docs/FLIGHT-GUIDE.md) · [Engineering notes](docs/ENGINEERING.md)
 
-[![Afterburn mission menu with a Hornet banking over the islands](docs/images/menu.jpg)](https://afterburn-hornet-7428.mapleadage512.chatgpt.site/)
+[![Afterburn mission menu with a Hornet banking over the islands](docs/images/menu.jpg)](https://afterburn-hornet.vercel.app/)
 
 [![Flight checks](https://github.com/mohammedkhadirkhadrijk8-max/Afterburn/actions/workflows/checks.yml/badge.svg)](https://github.com/mohammedkhadirkhadrijk8-max/Afterburn/actions/workflows/checks.yml)
 ![JavaScript](https://img.shields.io/badge/JavaScript-152534?logo=javascript)
@@ -74,7 +74,11 @@ The fictional islands combine Swiss Alps elevation samples with procedural ridge
 
 Open **Multiplayer**, create a room and send the copied link. Your friend opens it and selects **Join Room**. The game starts when both pilots connect. Get within 1.8 km, line up the target and hold **F** to fire. Each hit costs ten hull points.
 
-The [challenge build](https://afterburn-hornet-7428.mapleadage512.chatgpt.site/) exchanges aircraft state through a cloud database. The [Render build](https://afterburn-astra.onrender.com/) streams it over WebSockets. **Use the same invite link** because the two hosts have separate rooms. Render's free service may take a moment to wake up.
+The [Vercel website](https://afterburn-hornet.vercel.app/) and [challenge entry](https://afterburn-hornet-7428.mapleadage512.chatgpt.site/) share multiplayer rooms. The [Render version](https://afterburn-astra.onrender.com/) runs a separate WebSocket server. Use its invite link if you start a match there.
+
+## Play online
+
+Open **[afterburn-hornet.vercel.app](https://afterburn-hornet.vercel.app/)** in a desktop browser. Choose **Free flight** to start from a cold cockpit or **Solo vs AI** to begin with both engines running.
 
 ## Run locally
 
@@ -87,7 +91,7 @@ npm ci
 npm start
 ```
 
-Open [localhost:8081](http://127.0.0.1:8081/). To try two players on one machine, open the invite in a second window and keep both windows visible.
+For development, open the local address printed by the server on port 8081. Local invites are limited to your own computer. Use the [public website](https://afterburn-hornet.vercel.app/) when inviting friends online.
 
 | Command | Purpose |
 | --- | --- |

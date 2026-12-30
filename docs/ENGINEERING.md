@@ -48,6 +48,16 @@ Each pose carries position, orientation, speed, gear state, throttle, afterburne
 
 Both transports trust some client input. Room codes are for casual invitations, not secure authentication. Competitive play would need an authoritative simulation and more validation. A server restart ends in-memory matches.
 
+## Vercel website
+
+[Afterburn on Vercel](https://afterburn-hornet.vercel.app/) serves the static game from `dist/client`. [vercel.json](../vercel.json) forwards requests for `/match` to the existing challenge Worker. This keeps room codes and aircraft state shared across both sites. The public Worker URL must remain available for multiplayer. Free flight and solo AI run entirely in the browser after the game assets load.
+
+Run this check with Node 24 to create a temporary room, connect a pilot through each domain and verify that the two clients see the same match.
+
+```bash
+node cloud/room.test.mjs https://afterburn-hornet.vercel.app https://afterburn-hornet-7428.mapleadage512.chatgpt.site
+```
+
 ## Cloud build
 
 Run `npm run build:cloud`. The build copies browser resources into `dist/client`, adds a cloud-mode marker to the HTML and writes the Worker module to `dist/server/index.js`. It stages SQL migrations in `dist/.openai/drizzle`. A compatible host must provide the `ASSETS` static binding and a D1 database named by the `DB` binding. Apply [the migrations](../cloud/drizzle) in order before serving requests. No account-specific credentials or live room data are included.

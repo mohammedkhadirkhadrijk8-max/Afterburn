@@ -8,7 +8,9 @@ const DB={prepare:sql=>({bind:(...args)=>({run:()=>({results:db.prepare(sql).all
 const room=crypto.randomUUID().slice(0,8).toUpperCase()
 const tokens=[crypto.randomUUID(),crypto.randomUUID(),crypto.randomUUID()]
 async function query(i,d){
- const req=new Request((process.argv[2]||'http://localhost')+'/match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room,token:tokens[i],...d})})
+ // Optional second origin checks that invites work across both hosted frontends.
+ const origin=(i===1 && process.argv[3])||process.argv[2]||'http://localhost'
+ const req=new Request(new URL('/match',origin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room,token:tokens[i],...d})})
  const r=await (process.argv[2]?fetch(req):worker.fetch(req,{DB}))
  if(r.status===409)return 'full'
  if(!r.ok)throw Error('HTTP '+r.status+' '+(await r.text()).slice(0,180))

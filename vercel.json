@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --ignore-scripts",
+  "buildCommand": "npm run build:cloud",
+  "outputDirectory": "dist/client",
+  "rewrites": [
+    {
+      "source": "/match",
+      "destination": "https://afterburn-hornet-7428.mapleadage512.chatgpt.site/match"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/match",
+      "headers": [{"key":"Cache-Control","value":"private, no-store"}]
+    }
+  ]
+}
