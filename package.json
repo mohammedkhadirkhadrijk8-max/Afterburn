@@ -1,0 +1,15 @@
+{
+  "name": "afterburn-hornet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser flight game with a manual cockpit start, island exploration and two-pilot dogfights.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "lan": "node src/lan.js",
+    "test": "node src/systems.test.js && node src/flight.test.js && node cloud/room.test.mjs && node integration.mjs",
+    "build:cloud": "node cloud/build.mjs"
+  },
+  "dependencies": {"three": "0.175.0", "ws": "8.18.3"}
+}

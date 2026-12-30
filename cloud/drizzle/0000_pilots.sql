@@ -1,0 +1,12 @@
+CREATE TABLE pilots (
+  room TEXT NOT NULL,
+  seat INTEGER NOT NULL,
+  token TEXT NOT NULL,
+  seen INTEGER NOT NULL,
+  frame TEXT,
+  hits INTEGER NOT NULL DEFAULT 0,
+  fired INTEGER NOT NULL DEFAULT 0,
+  crashed INTEGER NOT NULL DEFAULT 0,
+  departed INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY(room,seat)
+);
